@@ -125,13 +125,13 @@
     "esbuild": "^0.28.1",
     "zod": "^4.6.7",
     "typedoc": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.8"
     },
     "vitepress": {
       "vite": "^7.3.7"
     },
     "vitepress-plugin-llms": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.8"
     }
   },
   "devDependencies": {
@@ -147,6 +147,7 @@
     "husky": "^9.1.7",
     "ky": "^2.2.0",
     "lint-staged": "^17.6.0",
+    "minimatch": "^11.0.13",
     "ofetch": "^1.5.1",
     "playwright": "^1.65.0",
     "tsup": "^9.0.0",
