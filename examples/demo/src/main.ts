@@ -72,6 +72,7 @@ export function describeError(error: unknown) {
     code: error.code,
     message: error.message,
     status: error.status,
+    responseBody: error.responseBody,
     target: error.validation?.target,
     issues: error.issues.map((issue) => ({
       path: issue.path?.map((item) => item.key).join('.'),
