@@ -115,6 +115,9 @@ jobs:
       - name: Typecheck (src, tests, bench)
         run: npm run typecheck
 
+      - name: Typecheck with TypeScript 7 (native compiler)
+        run: npm run typecheck:ts7
+
       - name: Run tests with coverage
         run: npm run test:coverage
 

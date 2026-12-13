@@ -18,6 +18,7 @@ npm run build                         # build to dist/ via tsup
 npm run check                         # Biome check (lint + format + imports)
 npm run check:fix                     # Biome check with auto-fix
 npm run typecheck                     # tsc --noEmit
+npm run typecheck:ts7                 # same two projects with the TypeScript 7 native compiler (aliased devDependency `typescript-7`)
 npm run bench                         # run all benchmarks (bench/ directory)
 npm run docs:api                      # generate the API reference (docs/api/) from JSDoc via TypeDoc
 npm run docs:dev                      # generate the API reference, then serve the docs site locally
@@ -102,6 +103,8 @@ The Deno runtime smoke test lives in `tests/deno/smoke.ts`: a plain Deno script 
 Integration tests are not run in the pre-commit hook (too slow); they run in CI alongside unit tests.
 
 `npm run typecheck` also typechecks `tests/` (not just `src/`), so type errors in test files fail the same gate as production code.
+
+TypeScript is installed twice. `typescript` stays on 6.x because tsup's DTS build (rollup-plugin-dts) and TypeDoc load the compiler API, which TypeScript 7 (the native Go port) does not ship, and TypeDoc 0.28's peer range stops at 6.0.x — bumping `typescript` to 7 makes `npm ci` fail with ERESOLVE. TypeScript 7 is installed under the alias `typescript-7` and run by `npm run typecheck:ts7` (a CI step), so the source and tests are proven to compile under both. Call it by path (`node_modules/typescript-7/bin/tsc`): both packages declare a `tsc` bin. Move `typescript` to 7.x once TypeDoc supports it; `@typescript/typescript6` is the compiler-API fallback rollup-plugin-dts looks for at that point.
 
 ### API design decisions (locked for 1.0)
 
