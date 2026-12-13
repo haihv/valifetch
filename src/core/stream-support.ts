@@ -4,7 +4,7 @@ let cached: boolean | undefined;
  * Whether the runtime can send a `ReadableStream` as a request body.
  *
  * Uses the standard probe: a supporting engine reads `duplex` and infers no
- * `Content-Type`. Engines that stringify the stream (Firefox, old Chromium)
+ * `Content-Type`. Engines that stringify the stream (older Firefox, old Chromium)
  * infer `text/plain`; engines that keep the stream but never read `duplex`
  * (older Safari) reject it later in `fetch`. Deno is the exception: it never
  * reads `duplex` yet streams request bodies, so it is recognised explicitly.

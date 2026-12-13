@@ -107,7 +107,7 @@ The full documentation is at **<https://haihv.github.io/valifetch/>**:
 
 ## Performance
 
-On Node.js 24 with `fetch` mocked, valifetch does a GET plus JSON parse about 2.1× faster than ky and 3.9× faster than axios, and adds schema validation for roughly 10–15% overhead. ofetch is faster because it has no retry, hooks or validation. See the [benchmarks](https://haihv.github.io/valifetch/guide/performance), or run `npm run bench`.
+On Node.js 24 with `fetch` mocked, valifetch does a GET plus JSON parse about 2.3× faster than ky and 3.8× faster than axios, and adds schema validation for roughly 5–15% overhead. ofetch is faster because it has no retry, hooks or validation. See the [benchmarks](https://haihv.github.io/valifetch/guide/performance), or run `npm run bench`.
 
 ## Versioning & Stability
 

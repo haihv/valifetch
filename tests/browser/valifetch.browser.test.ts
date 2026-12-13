@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { describe, expect, inject, it } from 'vitest';
 import { server } from 'vitest/browser';
 import { valifetch } from '../../src/core/valifetch';
+import { ValifetchError } from '../../src/errors/ValifetchError';
 
 const origin = inject('serverOrigin');
 const engine = server.browser;
@@ -163,8 +164,10 @@ describe(`browser smoke (${engine}) — native fetch`, () => {
 
   // No engine can stream a request body over the plain HTTP/1.1 test server,
   // but they fail differently, so each is asserted explicitly:
-  // - Firefox cannot stream request bodies at all; valifetch detects this and
-  //   throws a TypeError instead of letting it send "[object ReadableStream]".
+  // - Older Firefox builds cannot stream request bodies; valifetch detects this
+  //   and throws a TypeError instead of letting it send "[object ReadableStream]".
+  //   Newer builds (Playwright 1.66+) support them and fail like the others, so
+  //   either outcome is accepted, but never a silently sent body.
   // - Chromium and WebKit attempt the upload and the network rejects it
   //   (streaming uploads need HTTP/2 or newer).
   it("ReadableStream body: documents each engine's actual behaviour", async () => {
@@ -180,7 +183,14 @@ describe(`browser smoke (${engine}) — native fetch`, () => {
     });
 
     if (engine === 'firefox') {
-      await expect(request).rejects.toThrow(TypeError);
+      const error = await request.then(
+        () => undefined,
+        (e: unknown) => e
+      );
+      const unsupported = error instanceof TypeError;
+      const networkRejected =
+        error instanceof ValifetchError && error.code === 'NETWORK_ERROR';
+      expect(unsupported || networkRejected).toBe(true);
     } else {
       await expect(request).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
     }
