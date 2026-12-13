@@ -103,7 +103,7 @@ Invalid input is rejected before any request is made, with a plain `TypeError` (
 - A path that resolves outside `prefixUrl`, for example `/../admin` (`TypeError`).
 - A `prefixUrl` containing a query string or fragment (`TypeError`).
 - A path param whose value is `.` or `..` (`TypeError`), or a missing / `null` / `undefined` path param (`Error`).
-- A `ReadableStream` `body` on a runtime that cannot stream request bodies, such as Firefox (`TypeError`).
+- A `ReadableStream` `body` on a runtime that cannot stream request bodies, such as older Firefox releases (`TypeError`).
 - A header name or value containing CR, LF or NUL (`TypeError`, from the platform `Headers` class).
 
 ## Standalone import

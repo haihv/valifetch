@@ -7,24 +7,14 @@ import type { ExtractPathParams, PathParamsRecord } from './params';
  * HTTP methods supported by valifetch
  */
 export type HttpMethod =
-  | 'GET'
-  | 'POST'
-  | 'PUT'
-  | 'PATCH'
-  | 'DELETE'
-  | 'HEAD'
-  | 'OPTIONS';
+  'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
 
 /**
  * Raw request body accepted by the `body` option. Sent as-is: no validation and
  * no `Content-Type` inference.
  */
 export type RawBody =
-  | string
-  | Blob
-  | ArrayBuffer
-  | ArrayBufferView
-  | ReadableStream<Uint8Array>;
+  string | Blob | ArrayBuffer | ArrayBufferView | ReadableStream<Uint8Array>;
 
 /**
  * Search params can be various formats
