@@ -12,7 +12,7 @@
     "valifetch": "^1.0.0"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "^8.3.6"
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
   }
 }
