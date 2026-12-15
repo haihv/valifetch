@@ -17,18 +17,29 @@ export type ValidateOptions<T extends StandardSchemaV1> = {
 };
 
 /**
- * Run a schema's Standard Schema `validate`, awaiting only when the schema
- * returns a promise (async refinements), so sync schemas stay on the fast path.
+ * Run a schema's Standard Schema `validate`. Being async, this adopts any
+ * thenable the schema returns, including a promise from another realm, which
+ * an `instanceof Promise` check would miss and treat as a successful result.
+ * @param label - Option name used in the error when `schema` is not a schema.
  */
-function run<T extends StandardSchemaV1>(
+async function run<T extends StandardSchemaV1>(
   schema: T,
-  data: unknown
-):
-  | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>
-  | Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>> {
-  return schema['~standard'].validate(data) as
-    | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>
-    | Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>>;
+  data: unknown,
+  label: string
+): Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>> {
+  // Boundary check: JS callers, or libraries predating Standard Schema
+  // (Valibot 0.x, Zod < 3.24), would otherwise fail with an opaque TypeError.
+  const props = (schema as { '~standard'?: Partial<StandardSchemaV1.Props> })?.[
+    '~standard'
+  ];
+  if (typeof props?.validate !== 'function') {
+    throw new TypeError(
+      `${label} is not a Standard Schema v1 schema (supported: Valibot >= 1.0, Zod >= 3.24, ArkType, ...)`
+    );
+  }
+  return props.validate(data) as StandardSchemaV1.Result<
+    StandardSchemaV1.InferOutput<T>
+  >;
 }
 
 /**
@@ -42,8 +53,7 @@ export async function validate<T extends StandardSchemaV1>(
 ): Promise<StandardSchemaV1.InferOutput<T>> {
   const { schema, data, target, request, response } = options;
 
-  let result = run(schema, data);
-  if (result instanceof Promise) result = await result;
+  const result = await run(schema, data, `${target}Schema`);
 
   if (result.issues) {
     throw new ValifetchError({
@@ -75,8 +85,7 @@ export async function safeValidate<T extends StandardSchemaV1>(
   | { success: true; data: StandardSchemaV1.InferOutput<T> }
   | { success: false; issues: StandardSchemaV1.Issue[] }
 > {
-  let result = run(schema, data);
-  if (result instanceof Promise) result = await result;
+  const result = await run(schema, data, 'schema');
 
   if (result.issues) {
     return { success: false, issues: [...result.issues] };

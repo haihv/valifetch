@@ -116,6 +116,8 @@ if (error instanceof ValifetchError && error.isValidationError) {
 
 Valibot is the default and what the docs use, but every schema option accepts any library that implements [Standard Schema](https://standardschema.dev): Zod (3.24+), ArkType, Effect Schema and [more](https://standardschema.dev/#what-schema-libraries-implement-the-spec). Types are inferred the same way, and Valibot is an optional peer dependency, so you don't need to install it if you use another library.
 
+Passing something that is not a Standard Schema (for example a schema from Valibot 0.x or Zod before 3.24) makes the call reject with a `TypeError` naming the option, such as `responseSchema is not a Standard Schema v1 schema`. It is a programming error, so it is not wrapped in a `ValifetchError`.
+
 ```ts
 import valifetch from 'valifetch';
 import { z } from 'zod';

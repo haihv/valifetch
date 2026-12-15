@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { ValifetchError } from '../../src/errors/ValifetchError';
@@ -268,6 +269,41 @@ describe('validation/validate', () => {
         } catch (error) {
           expect((error as ValifetchError).validation?.target).toBe('search');
         }
+      });
+    });
+  });
+
+  describe('Standard Schema boundary', () => {
+    it('rejects a value that is not a Standard Schema with a clear TypeError', async () => {
+      const notASchema = {} as never;
+      await expect(
+        validate({ schema: notASchema, data: 1, target: 'response' })
+      ).rejects.toThrow(
+        new TypeError(
+          'responseSchema is not a Standard Schema v1 schema (supported: Valibot >= 1.0, Zod >= 3.24, ArkType, ...)'
+        )
+      );
+      await expect(safeValidate(notASchema, 1)).rejects.toThrow(
+        /^schema is not a Standard Schema v1 schema/
+      );
+      await expect(safeValidate(null as never, 1)).rejects.toBeInstanceOf(
+        TypeError
+      );
+    });
+
+    it('awaits a promise from another realm instead of treating it as a result', async () => {
+      const foreign = runInNewContext(
+        '({ "~standard": { version: 1, vendor: "x", validate: () => Promise.resolve({ issues: [{ message: "bad" }] }) } })'
+      );
+      const result = foreign['~standard'].validate(1);
+      expect(result instanceof Promise).toBe(false);
+
+      await expect(
+        validate({ schema: foreign, data: 1, target: 'body' })
+      ).rejects.toBeInstanceOf(ValifetchError);
+      await expect(safeValidate(foreign, 1)).resolves.toEqual({
+        success: false,
+        issues: [{ message: 'bad' }],
       });
     });
   });

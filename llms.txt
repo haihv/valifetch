@@ -14,7 +14,7 @@ deno add jsr:@haihv/valifetch
 
 `valibot` is an optional peer dependency — install it (recommended) or any other Standard Schema v1 library.
 
-**Other schema libraries:** any [Standard Schema](https://standardschema.dev) v1 library (Zod, ArkType, …) works in every `*Schema` option; types are inferred the same way. Valibot is the recommended default and the one used in all examples. `e.issues` is typed `StandardSchemaV1.Issue[]` (Valibot's full issue objects are kept at runtime).
+**Other schema libraries:** any [Standard Schema](https://standardschema.dev) v1 library (Zod, ArkType, …) works in every `*Schema` option; types are inferred the same way. Valibot is the recommended default and the one used in all examples. `e.issues` is typed `StandardSchemaV1.Issue[]` (Valibot's full issue objects are kept at runtime). A non-Standard-Schema value (Valibot 0.x, Zod < 3.24) rejects with a `TypeError` naming the option, not a `ValifetchError`.
 
 ## Core concept
 

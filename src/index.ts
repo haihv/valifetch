@@ -1,6 +1,8 @@
 /**
  * Valifetch — a type-safe HTTP client built on native `fetch` with
- * [Valibot](https://valibot.dev) schema validation.
+ * [Valibot](https://valibot.dev) schema validation. Any other
+ * [Standard Schema](https://standardschema.dev) library (Zod, ArkType, ...)
+ * works too.
  *
  * @example
  * ```ts

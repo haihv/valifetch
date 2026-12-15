@@ -9,7 +9,7 @@ export type HandleResponseOptions = {
   response: Response;
   /** The originating Request */
   request: Request;
-  /** Optional Valibot schema to validate the parsed body against */
+  /** Optional schema (Valibot or any Standard Schema) to validate the parsed body against */
   responseSchema?: StandardSchemaV1;
   /** Whether to validate the response body against the schema */
   validateResponse: boolean;
@@ -64,7 +64,7 @@ export async function checkResponseStatus(
 }
 
 /**
- * Parse the response body as JSON and optionally validate it against a Valibot schema.
+ * Parse the response body as JSON and optionally validate it against a schema (Valibot or any Standard Schema).
  * @param options - Parsing options including the response, request, and optional schema
  * @returns The parsed (and optionally validated) response data
  */
