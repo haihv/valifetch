@@ -15,7 +15,7 @@ From 1.0.0, valifetch follows [Semantic Versioning](https://semver.org). The pub
 - Removing or renaming a `ValifetchError` code, or changing which code a given failure produces (for example a failure that surfaced as `NETWORK_ERROR` now surfacing as `ABORT_ERROR`).
 - Changing the return type of an HTTP method, or the shape of a `ValifetchError` field.
 - Raising the minimum Node.js major (currently `>=22`). Dropping a Node.js version is a breaking change even when that version is end-of-life, so it only ships in a major release. This keeps `engines` a promise users can rely on within a major line.
-- Narrowing the `valibot` peer range (currently `>=1.0.0`), for example by dropping support for a valibot major.
+- Narrowing the `valibot` peer range (currently `>=1.0.0`, optional), for example by dropping support for a valibot major, or dropping Standard Schema v1 support.
 
 ## Minor (non-breaking) changes
 

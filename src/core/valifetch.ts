@@ -1,4 +1,3 @@
-import type { GenericSchema } from 'valibot';
 import { ValifetchError } from '../errors/ValifetchError';
 import type {
   AfterParseResponseHook,
@@ -13,6 +12,7 @@ import type {
   ValifetchInstanceOptions,
 } from '../types';
 import { buildUrl, mergeSearchParams } from '../url/builder';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 import {
   runAfterParseResponseHooks,
   runAfterResponseHooks,
@@ -58,7 +58,7 @@ async function handleResponse<T>(
   response: Response,
   request: Request,
   options: NormalizedOptions,
-  responseSchema: GenericSchema | undefined,
+  responseSchema: StandardSchemaV1 | undefined,
   validateResponse: boolean,
   throwHttpErrors: boolean,
   afterParseResponseHooks?: AfterParseResponseHook[]

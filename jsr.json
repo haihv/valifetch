@@ -8,9 +8,6 @@
     "./auth": "./src/auth.ts",
     "./mock": "./src/mock.ts"
   },
-  "imports": {
-    "valibot": "npm:valibot@^1.0.0"
-  },
   "publish": {
     "include": ["src/**/*.ts", "LICENSE", "README.md", "CHANGELOG.md"]
   }

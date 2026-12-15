@@ -107,7 +107,10 @@
     "agent",
     "zod-alternative",
     "ky-alternative",
-    "axios-alternative"
+    "axios-alternative",
+    "standard-schema",
+    "zod",
+    "arktype"
   ],
   "author": "haihv",
   "license": "MIT",
@@ -144,6 +147,7 @@
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "^5.1.0",
     "@vitest/coverage-v8": "^5.1.0",
+    "arktype": "^3.0.9",
     "axios": "^1.22.0",
     "husky": "^9.1.7",
     "ky": "^2.3.0",
@@ -162,7 +166,8 @@
     "vite": "^8.4.2",
     "vitepress": "^1.6.4",
     "vitepress-plugin-llms": "^1.15.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -171,5 +176,10 @@
     "*": [
       "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
     ]
+  },
+  "peerDependenciesMeta": {
+    "valibot": {
+      "optional": true
+    }
   }
 }

@@ -45,7 +45,7 @@ try {
 |---|---|---|
 | `HTTP_ERROR` | Response status is non-2xx and `throwHttpErrors` is `true` | `request`, `response`, `responseBody` (parsed JSON, or text if not JSON) |
 | `PARSE_ERROR` | Reading or parsing the response body fails (`json`, `text`, `blob`, `arrayBuffer` or `formData`), or an SSE event exceeds `sseMaxEventSize` (thrown by the iterator) | `request`, `response`, `cause` (raw thrown value); `responseBody` = the unparseable raw text, JSON reads only |
-| `VALIDATION_ERROR` | A Valibot schema fails (`bodySchema`, `paramsSchema`, `searchSchema` or `responseSchema`) | `validation: { target, issues, input }`; `request`/`response` are only set when `target === 'response'` |
+| `VALIDATION_ERROR` | A schema fails (`bodySchema`, `paramsSchema`, `searchSchema` or `responseSchema`) | `validation: { target, issues, input }`; `request`/`response` are only set when `target === 'response'` |
 | `TIMEOUT_ERROR` | The configured `timeout` elapses before a response | `request`, `cause` |
 | `ABORT_ERROR` | `.cancel()` or a caller `AbortSignal` aborts the request | `request`, `cause` |
 | `NETWORK_ERROR` | `fetch` itself throws (offline, DNS failure, etc.) | `request`, `cause` |

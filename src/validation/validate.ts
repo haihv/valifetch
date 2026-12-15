@@ -1,10 +1,10 @@
-import { type GenericSchema, type InferOutput, safeParse } from 'valibot';
 import { ValifetchError } from '../errors/ValifetchError';
 import type { ValidationTarget } from '../types';
+import type { StandardSchemaV1 } from './standard-schema';
 
-/** Options for validating data against a Valibot schema */
-export type ValidateOptions<T extends GenericSchema> = {
-  /** Valibot schema to validate against */
+/** Options for validating data against a Standard Schema (Valibot, Zod, ArkType, ...) */
+export type ValidateOptions<T extends StandardSchemaV1> = {
+  /** Schema to validate against */
   schema: T;
   /** Data to validate */
   data: unknown;
@@ -17,19 +17,35 @@ export type ValidateOptions<T extends GenericSchema> = {
 };
 
 /**
- * Validate data against a valibot schema.
+ * Run a schema's Standard Schema `validate`, awaiting only when the schema
+ * returns a promise (async refinements), so sync schemas stay on the fast path.
+ */
+function run<T extends StandardSchemaV1>(
+  schema: T,
+  data: unknown
+):
+  | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>
+  | Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>> {
+  return schema['~standard'].validate(data) as
+    | StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>
+    | Promise<StandardSchemaV1.Result<StandardSchemaV1.InferOutput<T>>>;
+}
+
+/**
+ * Validate data against a schema.
  * Throws `ValifetchError` (code `VALIDATION_ERROR`) on validation failure.
  * @param options - Schema, data, target, and optional request/response context.
  * @returns The validated, schema-inferred output.
  */
-export function validate<T extends GenericSchema>(
+export async function validate<T extends StandardSchemaV1>(
   options: ValidateOptions<T>
-): InferOutput<T> {
+): Promise<StandardSchemaV1.InferOutput<T>> {
   const { schema, data, target, request, response } = options;
 
-  const result = safeParse(schema, data);
+  let result = run(schema, data);
+  if (result instanceof Promise) result = await result;
 
-  if (!result.success) {
+  if (result.issues) {
     throw new ValifetchError({
       message: `Validation failed for ${target}`,
       code: 'VALIDATION_ERROR',
@@ -37,32 +53,34 @@ export function validate<T extends GenericSchema>(
       response,
       validation: {
         target,
-        issues: result.issues,
+        issues: [...result.issues],
         input: data,
       },
     });
   }
 
-  return result.output;
+  return result.value;
 }
 
 /**
- * Validate data against a valibot schema without throwing.
- * @param schema - Valibot schema to validate against.
+ * Validate data against a schema without throwing.
+ * @param schema - Schema to validate against.
  * @param data - Data to validate.
  * @returns A discriminated result: `{ success: true, data }` or `{ success: false, issues }`.
  */
-export function safeValidate<T extends GenericSchema>(
+export async function safeValidate<T extends StandardSchemaV1>(
   schema: T,
   data: unknown
-):
-  | { success: true; data: InferOutput<T> }
-  | { success: false; issues: unknown[] } {
-  const result = safeParse(schema, data);
+): Promise<
+  | { success: true; data: StandardSchemaV1.InferOutput<T> }
+  | { success: false; issues: StandardSchemaV1.Issue[] }
+> {
+  let result = run(schema, data);
+  if (result instanceof Promise) result = await result;
 
-  if (result.success) {
-    return { success: true, data: result.output };
+  if (result.issues) {
+    return { success: false, issues: [...result.issues] };
   }
 
-  return { success: false, issues: result.issues };
+  return { success: true, data: result.value };
 }

@@ -25,7 +25,6 @@ export type {
 } from './errors/ValifetchError';
 // Error class
 export { ValifetchError } from './errors/ValifetchError';
-
 // Types
 export type {
   AfterParseResponseHook,
@@ -64,5 +63,6 @@ export type {
   ValifetchInstanceOptions,
   ValifetchOptions,
 } from './types';
-
 export type { CallableInstance } from './types/instance';
+// Standard Schema (Valibot, Zod, ArkType, ...)
+export type { StandardSchemaV1 } from './validation/standard-schema';

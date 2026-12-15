@@ -1,4 +1,4 @@
-import type { GenericSchema, InferInput, InferOutput } from 'valibot';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 import type { Hooks } from './hooks';
 import type { ResponseType } from './instance';
 import type { ExtractPathParams, PathParamsRecord } from './params';
@@ -295,13 +295,13 @@ export type NormalizedOptions = Omit<ValifetchBaseOptions, 'signal'> & {
   /** Requested response format (per-call only; `undefined` means `'json'`) */
   responseType?: ResponseType;
   /** Schema used to validate the response body, when provided */
-  responseSchema?: GenericSchema;
+  responseSchema?: StandardSchemaV1;
   /** Schema used to validate the request body, when provided */
-  bodySchema?: GenericSchema;
+  bodySchema?: StandardSchemaV1;
   /** Schema used to validate path params, when provided */
-  paramsSchema?: GenericSchema;
+  paramsSchema?: StandardSchemaV1;
   /** Schema used to validate search params, when provided */
-  searchSchema?: GenericSchema;
+  searchSchema?: StandardSchemaV1;
   /** The JSON body of the request, when provided */
   json?: unknown;
   /** The form body of the request, when provided */
@@ -317,10 +317,10 @@ export type NormalizedOptions = Omit<ValifetchBaseOptions, 'signal'> & {
  */
 export type ValifetchOptions<
   TPath extends string = string,
-  TResponseSchema extends GenericSchema | undefined = undefined,
-  TBodySchema extends GenericSchema | undefined = undefined,
-  TParamsSchema extends GenericSchema | undefined = undefined,
-  TSearchSchema extends GenericSchema | undefined = undefined,
+  TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+  TBodySchema extends StandardSchemaV1 | undefined = undefined,
+  TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+  TSearchSchema extends StandardSchemaV1 | undefined = undefined,
 > = ValifetchBaseOptions & {
   /**
    * Form body — `FormData` sends `multipart/form-data`; `URLSearchParams` or a
@@ -346,10 +346,12 @@ export type ValifetchOptions<
   /** Schema to validate search/query params */
   searchSchema?: TSearchSchema;
   /** JSON body - validated against bodySchema if provided */
-  json?: TBodySchema extends GenericSchema ? InferInput<TBodySchema> : unknown;
+  json?: TBodySchema extends StandardSchemaV1
+    ? StandardSchemaV1.InferInput<TBodySchema>
+    : unknown;
   /** URL path parameters */
-  params?: TParamsSchema extends GenericSchema
-    ? InferInput<TParamsSchema>
+  params?: TParamsSchema extends StandardSchemaV1
+    ? StandardSchemaV1.InferInput<TParamsSchema>
     : ExtractPathParams<TPath> extends never
       ? undefined
       : PathParamsRecord<TPath>;
@@ -366,6 +368,6 @@ export type ValifetchInstanceOptions = Omit<ValifetchBaseOptions, 'signal'> & {
 /**
  * Infer response type from schema or fallback to unknown
  */
-export type InferResponseType<TSchema> = TSchema extends GenericSchema
-  ? InferOutput<TSchema>
+export type InferResponseType<TSchema> = TSchema extends StandardSchemaV1
+  ? StandardSchemaV1.InferOutput<TSchema>
   : unknown;

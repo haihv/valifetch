@@ -1,4 +1,3 @@
-import type { GenericSchema } from 'valibot';
 import type {
   Hooks,
   HttpMethod,
@@ -10,6 +9,7 @@ import type {
   ValifetchInstanceOptions,
 } from '../types';
 import { buildUrl, mergeSearchParams } from '../url/builder';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 import { validate } from '../validation/validate';
 import { supportsRequestStreams } from './stream-support';
 
@@ -32,13 +32,13 @@ type FetchInit = Omit<RequestInit, 'body'> & {
  */
 export type RequestOptions = ValifetchBaseOptions & {
   /** Schema used to validate the response body */
-  responseSchema?: GenericSchema;
+  responseSchema?: StandardSchemaV1;
   /** Schema used to validate the request body */
-  bodySchema?: GenericSchema;
+  bodySchema?: StandardSchemaV1;
   /** Schema used to validate path params */
-  paramsSchema?: GenericSchema;
+  paramsSchema?: StandardSchemaV1;
   /** Schema used to validate search params */
-  searchSchema?: GenericSchema;
+  searchSchema?: StandardSchemaV1;
   /** JSON request body */
   json?: unknown;
   /** Form request body */
@@ -179,7 +179,7 @@ export function mergeOptions(
 export type BuildRequestResult = {
   request: Request;
   normalizedOptions: NormalizedOptions;
-  responseSchema?: GenericSchema;
+  responseSchema?: StandardSchemaV1;
   validateResponse: boolean;
   throwHttpErrors: boolean;
 };
@@ -199,22 +199,22 @@ export async function buildRequest(
   // Validate path params if schema provided
   let validatedParams = options.params;
   if (options.paramsSchema && options.params && shouldValidateRequest) {
-    validatedParams = validate({
+    validatedParams = (await validate({
       schema: options.paramsSchema,
       data: options.params,
       target: 'params',
-    }) as Record<string, string | number>;
+    })) as Record<string, string | number>;
   }
 
   // Validate search params if schema provided. Only the request-level params are
   // validated: instance-level ones are defaults the caller did not pass here.
   let validatedSearch = options.searchParams;
   if (options.searchSchema && options.searchParams && shouldValidateRequest) {
-    validatedSearch = validate({
+    validatedSearch = (await validate({
       schema: options.searchSchema,
       data: options.searchParams,
       target: 'search',
-    }) as SearchParamsInit;
+    })) as SearchParamsInit;
   }
 
   const searchParams = mergeSearchParams(
@@ -249,7 +249,7 @@ export async function buildRequest(
 
     // Validate body if schema provided
     if (options.bodySchema && shouldValidateRequest) {
-      jsonData = validate({
+      jsonData = await validate({
         schema: options.bodySchema,
         data: options.json,
         target: 'body',

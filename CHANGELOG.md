@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Standard Schema support.** `responseSchema`, `bodySchema`, `paramsSchema` and `searchSchema` accept any [Standard Schema](https://standardschema.dev) library (Zod 3.24+, ArkType, Effect Schema, ...) alongside Valibot, with the same type inference. Valibot stays the default in the docs and examples. Schemas that validate asynchronously are awaited; sync schemas stay on the synchronous path.
+- **`StandardSchemaV1` type export** from the main entry and `valifetch/types`.
+
+### Changed
+
+- **Valibot is an optional peer dependency.** valifetch no longer imports Valibot at all, at runtime or in its types; install it only if you use it.
+- **Breaking (types only): `ValifetchError.issues` and `validation.issues` are typed as `StandardSchemaV1.Issue[]`** (`message` and `path`) instead of Valibot's `BaseIssue<unknown>[]`. At runtime nothing changes: with Valibot the array still holds Valibot's full issue objects. Code that reads Valibot-only fields (`kind`, `type`, `expected`, ...) or passes the array to `v.flatten` needs a cast: `v.flatten(error.issues as [v.BaseIssue<unknown>])`.
+
 ## [1.0.1] - 2026-11-08
 
 ### Fixed
