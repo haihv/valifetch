@@ -273,6 +273,20 @@ describe('validation/validate', () => {
   });
 
   describe('safeValidate', () => {
+    it('awaits an async schema', async () => {
+      const schema = v.pipeAsync(
+        v.string(),
+        v.checkAsync(async (s) => s.length > 2, 'too short')
+      );
+
+      await expect(safeValidate(schema, 'abc')).resolves.toEqual({
+        success: true,
+        data: 'abc',
+      });
+      const failed = await safeValidate(schema, 'a');
+      expect(failed.success).toBe(false);
+    });
+
     describe('successful validation', () => {
       it('should return success result for valid data', async () => {
         // Arrange
