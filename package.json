@@ -69,6 +69,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsup",
+    "size": "node scripts/check-size.mjs",
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -149,6 +150,7 @@
     "@vitest/coverage-v8": "^5.1.0",
     "arktype": "^3.0.9",
     "axios": "^1.22.0",
+    "esbuild": "^0.28.1",
     "husky": "^9.1.7",
     "ky": "^2.3.0",
     "lint-staged": "^17.7.0",
