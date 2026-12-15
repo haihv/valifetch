@@ -1,7 +1,7 @@
 {
   "name": "@haihv/valifetch",
   "version": "1.0.1",
-  "description": "Type-safe HTTP client built on native fetch with Valibot schema validation",
+  "description": "Type-safe HTTP client built on native fetch with Valibot (or any Standard Schema) validation",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
