@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Standard Schema support.** `responseSchema`, `bodySchema`, `paramsSchema` and `searchSchema` accept any [Standard Schema](https://standardschema.dev) library (Zod 3.24+, ArkType, Effect Schema, ...) alongside Valibot, with the same type inference. Valibot stays the default in the docs and examples. Schemas that validate asynchronously are awaited; sync schemas stay on the synchronous path.
 - **`StandardSchemaV1` type export** from the main entry and `valifetch/types`.
+- **[Upgrading to v2](https://haihv.github.io/valifetch/migration/v1-to-v2) guide.**
 
 ### Changed
 

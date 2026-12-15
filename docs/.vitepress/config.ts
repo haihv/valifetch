@@ -231,6 +231,7 @@ export default defineConfig({
           items: [
             { text: 'From ky', link: '/migration/from-ky' },
             { text: 'From axios', link: '/migration/from-axios' },
+            { text: 'Upgrading to v2', link: '/migration/v1-to-v2' },
           ],
         },
       ],
