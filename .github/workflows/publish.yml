@@ -50,8 +50,28 @@ jobs:
       - name: Update npm
         run: npm install -g npm@11.21.2
 
+      # Releases from a maintenance branch (e.g. v1.x) must not move the
+      # `latest` dist-tag off the newest major: an older major publishes under
+      # `v<major>` (install with `npm i valifetch@1`), prereleases under `next`.
+      - name: Pick npm dist-tag
+        id: dist_tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          MAJOR="${VERSION%%.*}"
+          LATEST="$(npm view valifetch version 2>/dev/null || echo 0.0.0)"
+          LATEST_MAJOR="${LATEST%%.*}"
+          if [[ "$VERSION" == *-* ]]; then
+            TAG=next
+          elif (( MAJOR < LATEST_MAJOR )); then
+            TAG="v${MAJOR}"
+          else
+            TAG=latest
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "npm dist-tag: $TAG (version $VERSION, current latest $LATEST)"
+
       - name: Stage npm release
-        run: npm stage publish --access public
+        run: npm stage publish --access public --tag "${{ steps.dist_tag.outputs.tag }}"
 
       - name: Publish to JSR
         run: npx jsr publish --allow-dirty
@@ -76,4 +96,5 @@ jobs:
         with:
           body: ${{ steps.changelog.outputs.notes }}
           draft: false
+          make_latest: ${{ steps.dist_tag.outputs.tag == 'latest' }}
           prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') || contains(github.ref_name, 'rc') }}
