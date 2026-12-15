@@ -41,7 +41,7 @@ The JSR package publishes the main entry plus the `auth` and `mock` subpaths. `v
 ## Requirements
 
 - Node.js >= 22.0.0 (uses native `fetch`)
-- valibot >= 1.0.0 (a peer dependency)
+- valibot >= 1.0.0 (an optional peer dependency), or any other [Standard Schema](https://standardschema.dev) library such as Zod >= 3.24 or ArkType
 - TypeScript `moduleResolution: "node16"` (or `"bundler"` / `"nodenext"`). This is required to resolve subpath imports like `valifetch/types`, `valifetch/error`, `valifetch/auth` and `valifetch/mock`.
 
 ## Your first request

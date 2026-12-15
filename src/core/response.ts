@@ -1,6 +1,6 @@
-import type { GenericSchema, InferOutput } from 'valibot';
 import { ValifetchError } from '../errors/ValifetchError';
 import type { DownloadProgressEvent } from '../types/options';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 import { validate } from '../validation/validate';
 
 /** Options passed to response-parsing helpers */
@@ -9,8 +9,8 @@ export type HandleResponseOptions = {
   response: Response;
   /** The originating Request */
   request: Request;
-  /** Optional Valibot schema to validate the parsed body against */
-  responseSchema?: GenericSchema;
+  /** Optional schema (Valibot or any Standard Schema) to validate the parsed body against */
+  responseSchema?: StandardSchemaV1;
   /** Whether to validate the response body against the schema */
   validateResponse: boolean;
   /** Whether to throw on non-2xx status codes */
@@ -64,13 +64,13 @@ export async function checkResponseStatus(
 }
 
 /**
- * Parse the response body as JSON and optionally validate it against a Valibot schema.
+ * Parse the response body as JSON and optionally validate it against a schema (Valibot or any Standard Schema).
  * @param options - Parsing options including the response, request, and optional schema
  * @returns The parsed (and optionally validated) response data
  */
-export async function parseJsonResponse<T extends GenericSchema>(
+export async function parseJsonResponse<T extends StandardSchemaV1>(
   options: HandleResponseOptions
-): Promise<InferOutput<T>> {
+): Promise<StandardSchemaV1.InferOutput<T>> {
   const { response, request, responseSchema, validateResponse } = options;
 
   let data: unknown;
@@ -90,7 +90,7 @@ export async function parseJsonResponse<T extends GenericSchema>(
   }
 
   if (responseSchema && validateResponse) {
-    return validate({
+    return await validate({
       schema: responseSchema,
       data,
       target: 'response',
@@ -99,7 +99,7 @@ export async function parseJsonResponse<T extends GenericSchema>(
     });
   }
 
-  return data as InferOutput<T>;
+  return data as StandardSchemaV1.InferOutput<T>;
 }
 
 /**

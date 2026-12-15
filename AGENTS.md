@@ -6,13 +6,18 @@ Full documentation: https://haihv.github.io/valifetch/ (agent-friendly: [llms.tx
 
 ## What is valifetch?
 
-Type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation. It auto-parses JSON, validates request/response against schemas, and infers TypeScript types from those schemas.
+Type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation (any [Standard Schema](https://standardschema.dev) library such as Zod or ArkType also works). It auto-parses JSON, validates request/response against schemas, and infers TypeScript types from those schemas.
 
 ## Install
 
 ```bash
 npm install valifetch valibot
 ```
+
+`valibot` is an optional peer dependency — install it (recommended) or any other Standard Schema v1 library.
+
+**Other schema libraries:** any [Standard Schema](https://standardschema.dev) v1 library (Zod, ArkType, …) works in every `*Schema` option; types are inferred the same way. Valibot is the recommended default and the one used in all examples. `e.issues` is typed `StandardSchemaV1.Issue[]` (Valibot's full issue objects are kept at runtime). A non-Standard-Schema value (Valibot 0.x, Zod < 3.24) rejects with a `TypeError` naming the option, not a `ValifetchError`.
+
 
 ## The pattern to reach for
 
@@ -262,7 +267,7 @@ try {
 |---|---|---|
 | `HTTP_ERROR` | non-2xx status, `throwHttpErrors: true` | `request`, `response`, `responseBody` |
 | `PARSE_ERROR` | body read/parse failed | `request`, `response`, `cause`; `responseBody` (JSON reads only) |
-| `VALIDATION_ERROR` | Valibot schema failed | `validation: { target, issues, input }`; `request`/`response` only set when `target === 'response'` |
+| `VALIDATION_ERROR` | schema validation failed | `validation: { target, issues, input }`; `request`/`response` only set when `target === 'response'` |
 | `TIMEOUT_ERROR` | `timeout` elapsed | `request`, `cause` |
 | `ABORT_ERROR` | `.cancel()` or signal abort | `request`, `cause` |
 | `NETWORK_ERROR` | `fetch` threw | `request`, `cause` |
@@ -357,7 +362,7 @@ On JSR use `jsr:@haihv/valifetch`, `jsr:@haihv/valifetch/auth` and `jsr:@haihv/v
 
 ## Versioning
 
-- Major: removing/renaming any export of `.`, `./error`, `./types`, `./auth`, `./mock` (or a subpath); changing hook signatures/ordering; option renames or type changes that reject previously valid input; changing documented defaults (retry limit 2, retry statuses 408/413/429/500-504, `retry.maxRetryAfter` 60000 ms, `sseMaxEventSize` 16 MiB, `throwHttpErrors: true`, no default timeout); removing/renaming a `ValifetchError` code or changing which code a failure yields; changing HTTP method return types; raising the minimum Node.js (>=22) even if EOL; narrowing the valibot peer range (>=1.0.0).
+- Major: removing/renaming any export of `.`, `./error`, `./types`, `./auth`, `./mock` (or a subpath); changing hook signatures/ordering; option renames or type changes that reject previously valid input; changing documented defaults (retry limit 2, retry statuses 408/413/429/500-504, `retry.maxRetryAfter` 60000 ms, `sseMaxEventSize` 16 MiB, `throwHttpErrors: true`, no default timeout); removing/renaming a `ValifetchError` code or changing which code a failure yields; changing HTTP method return types; raising the minimum Node.js (>=22) even if EOL; narrowing the optional valibot peer range (>=1.0.0) or dropping Standard Schema v1 support.
 - Minor: new options/exports/hook types/subpaths; widening accepted input; new `ValifetchError` codes (keep a `default` branch when switching on `error.code`); stricter types that catch real runtime errors; raising the minimum TypeScript version (releases from the last ~2 years are supported).
 - Patch: bug fixes, perf, docs. Fixing behaviour that contradicted the docs is a patch.
 - Internal (not covered): undocumented APIs (e.g. the `opts`/`parent`/`merged` instance properties), `_`-prefixed names, `dist/` layout, error message wording (match `error.code`).

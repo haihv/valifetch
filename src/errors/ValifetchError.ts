@@ -1,5 +1,5 @@
-import type { BaseIssue } from 'valibot';
 import type { ErrorCode, ValidationTarget } from '../types';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 
 /**
  * Validation error details
@@ -7,8 +7,8 @@ import type { ErrorCode, ValidationTarget } from '../types';
 export type ValidationErrorInfo = {
   /** Which validation failed */
   target: ValidationTarget;
-  /** Valibot issues array */
-  issues: BaseIssue<unknown>[];
+  /** Schema issues (Standard Schema `Issue`s; with Valibot these are its full issue objects) */
+  issues: StandardSchemaV1.Issue[];
   /** The invalid data that was validated */
   input: unknown;
 };
@@ -114,7 +114,7 @@ export class ValifetchError extends Error {
   }
 
   /** Get flattened validation issues (convenience) */
-  get issues(): BaseIssue<unknown>[] {
+  get issues(): StandardSchemaV1.Issue[] {
     return this.validation?.issues ?? [];
   }
 

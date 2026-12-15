@@ -1,6 +1,6 @@
 # valifetch
 
-> Type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation.
+> Type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation (any [Standard Schema](https://standardschema.dev) library such as Zod or ArkType also works).
 > Like ky, but with built-in request/response validation and 1.6–2.8× faster than ky in the bundled benchmarks.
 
 ## Installation
@@ -12,11 +12,15 @@ deno add jsr:@haihv/valifetch
 # JSR subpaths: jsr:@haihv/valifetch/auth, jsr:@haihv/valifetch/mock
 ```
 
+`valibot` is an optional peer dependency — install it (recommended) or any other Standard Schema v1 library.
+
+**Other schema libraries:** any [Standard Schema](https://standardschema.dev) v1 library (Zod, ArkType, …) works in every `*Schema` option; types are inferred the same way. Valibot is the recommended default and the one used in all examples. `e.issues` is typed `StandardSchemaV1.Issue[]` (Valibot's full issue objects are kept at runtime). A non-Standard-Schema value (Valibot 0.x, Zod < 3.24) rejects with a `TypeError` naming the option, not a `ValifetchError`.
+
 ## Core concept
 
 valifetch wraps native `fetch` with:
 - Automatic JSON parse (no `.json()` needed)
-- Valibot schema validation on request body, response, path params, and search params
+- Valibot (or any Standard Schema) validation on request body, response, path params, and search params
 - Full TypeScript inference from schemas
 - Retry with exponential backoff + `Retry-After` header support, timeout, hooks, deduplication, download progress
 - SSE (`responseType: 'sse'`) — returns `AsyncIterable<MessageEvent>` with built-in SSE frame parsing; a single pending event over `sseMaxEventSize` (default 16 MiB of UTF-16 code units) cancels the stream and throws `PARSE_ERROR` (checked after each chunk; an event terminated within the same chunk is delivered whatever its size); `break`ing out of the loop cancels the response body
@@ -126,10 +130,10 @@ batch.cancel();
 
 | Option | Type | Description |
 |---|---|---|
-| `responseSchema` | Valibot schema | Validate + type the response JSON |
-| `bodySchema` | Valibot schema | Validate `json` body before sending |
-| `paramsSchema` | Valibot schema | Validate `:param` path replacements |
-| `searchSchema` | Valibot schema | Validate query string params |
+| `responseSchema` | Valibot (or Standard Schema) schema | Validate + type the response JSON |
+| `bodySchema` | Valibot (or Standard Schema) schema | Validate `json` body before sending |
+| `paramsSchema` | Valibot (or Standard Schema) schema | Validate `:param` path replacements |
+| `searchSchema` | Valibot (or Standard Schema) schema | Validate query string params |
 | `json` | object | JSON body (auto-stringified); request-only, not on the bodyless methods (`get`/`head`/`delete`/`options`) |
 | `form` | FormData \| URLSearchParams \| Record\<string, string\> | Form body (plain object values must be strings); request-only — removed from instance options, not on the bodyless methods (`get`/`head`/`delete`/`options`) |
 | `body` | `RawBody` = string \| Blob \| ArrayBuffer \| ArrayBufferView \| ReadableStream\<Uint8Array\> | Raw body sent as-is — no validation, no `Content-Type` inference; request-only, not on the bodyless methods (`get`/`head`/`delete`/`options`). Streams get `duplex: 'half'` automatically; streaming works on Node 22+, Deno and Chromium-based browsers over HTTP/2+; a `TypeError` is thrown where the runtime cannot stream request bodies (older Firefox; other engines vary) |
@@ -211,7 +215,7 @@ try {
 |---|---|---|
 | `HTTP_ERROR` | non-2xx status, `throwHttpErrors: true` | `request`, `response`, `responseBody` |
 | `PARSE_ERROR` | body read/parse failed (json/text/blob/arrayBuffer/formData) | `request`, `response`, `cause`; `responseBody` (JSON reads only) |
-| `VALIDATION_ERROR` | Valibot schema failed | `validation: { target, issues, input }`; `request`/`response` only set when `target === 'response'` |
+| `VALIDATION_ERROR` | schema validation failed | `validation: { target, issues, input }`; `request`/`response` only set when `target === 'response'` |
 | `TIMEOUT_ERROR` | `timeout` elapsed | `request`, `cause` |
 | `ABORT_ERROR` | `.cancel()` or signal abort | `request`, `cause` |
 | `NETWORK_ERROR` | `fetch` threw | `request`, `cause` |
@@ -341,7 +345,7 @@ import type { ValifetchOptions } from 'valifetch/types'; // types only, zero run
 
 ## Versioning (semver from 1.0.0)
 
-- Major: removing/renaming any export of `.`, `./error`, `./types`, `./auth`, `./mock` (or a subpath); changing hook signatures/ordering; option renames or type changes that reject previously valid input; changing documented defaults (retry limit 2, retry statuses 408/413/429/500-504, `retry.maxRetryAfter` 60000 ms, `sseMaxEventSize` 16 MiB, `throwHttpErrors: true`, no default timeout); removing/renaming a `ValifetchError` code or changing which code a failure yields; changing HTTP method return types; raising the minimum Node.js (>=22) even if EOL; narrowing the valibot peer range (>=1.0.0).
+- Major: removing/renaming any export of `.`, `./error`, `./types`, `./auth`, `./mock` (or a subpath); changing hook signatures/ordering; option renames or type changes that reject previously valid input; changing documented defaults (retry limit 2, retry statuses 408/413/429/500-504, `retry.maxRetryAfter` 60000 ms, `sseMaxEventSize` 16 MiB, `throwHttpErrors: true`, no default timeout); removing/renaming a `ValifetchError` code or changing which code a failure yields; changing HTTP method return types; raising the minimum Node.js (>=22) even if EOL; narrowing the optional valibot peer range (>=1.0.0) or dropping Standard Schema v1 support.
 - Minor: new options/exports/hook types/subpaths; widening accepted input; new `ValifetchError` codes (keep a `default` branch when switching on `error.code`); stricter types that catch real runtime errors; raising the minimum TypeScript version (releases from the last ~2 years are supported).
 - Patch: bug fixes, perf, docs. Fixing behaviour that contradicted the docs is a patch.
 - Internal (not covered): undocumented APIs (e.g. the `opts`/`parent`/`merged` instance properties), `_`-prefixed names, `dist/` layout, error message wording (match `error.code`).

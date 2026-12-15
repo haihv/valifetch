@@ -1,4 +1,4 @@
-import type { GenericSchema, InferOutput } from 'valibot';
+import type { StandardSchemaV1 } from '../validation/standard-schema';
 import type {
   HttpMethod,
   ValifetchInstanceOptions,
@@ -47,9 +47,9 @@ export type ResponseType =
  */
 export type GetOptions<
   TPath extends string = string,
-  TResponseSchema extends GenericSchema | undefined = undefined,
-  TParamsSchema extends GenericSchema | undefined = undefined,
-  TSearchSchema extends GenericSchema | undefined = undefined,
+  TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+  TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+  TSearchSchema extends StandardSchemaV1 | undefined = undefined,
 > = Omit<
   ValifetchOptions<
     TPath,
@@ -69,10 +69,10 @@ export type GetOptions<
  */
 export type PostOptions<
   TPath extends string = string,
-  TResponseSchema extends GenericSchema | undefined = undefined,
-  TBodySchema extends GenericSchema | undefined = undefined,
-  TParamsSchema extends GenericSchema | undefined = undefined,
-  TSearchSchema extends GenericSchema | undefined = undefined,
+  TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+  TBodySchema extends StandardSchemaV1 | undefined = undefined,
+  TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+  TSearchSchema extends StandardSchemaV1 | undefined = undefined,
 > = ValifetchOptions<
   TPath,
   TResponseSchema,
@@ -88,7 +88,9 @@ export type PostOptions<
  * Infer response type: schema > generic > unknown
  */
 type ResolveResponseType<TData, TResponseSchema> =
-  TResponseSchema extends GenericSchema ? InferOutput<TResponseSchema> : TData;
+  TResponseSchema extends StandardSchemaV1
+    ? StandardSchemaV1.InferOutput<TResponseSchema>
+    : TData;
 
 /**
  * Callable instance type for ky-style syntax
@@ -101,10 +103,10 @@ export type CallableInstance = {
   <
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -122,9 +124,9 @@ export type CallableInstance = {
   get<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
@@ -133,10 +135,10 @@ export type CallableInstance = {
   post<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -151,10 +153,10 @@ export type CallableInstance = {
   put<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -169,10 +171,10 @@ export type CallableInstance = {
   patch<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -187,9 +189,9 @@ export type CallableInstance = {
   delete<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
@@ -200,8 +202,8 @@ export type CallableInstance = {
    */
   head<
     TPath extends string = string,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: Omit<
@@ -213,9 +215,9 @@ export type CallableInstance = {
   options<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
@@ -287,9 +289,9 @@ export type ValifetchInstance = {
   get<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
@@ -302,10 +304,10 @@ export type ValifetchInstance = {
   post<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -324,10 +326,10 @@ export type ValifetchInstance = {
   put<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -346,10 +348,10 @@ export type ValifetchInstance = {
   patch<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TBodySchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TBodySchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -368,9 +370,9 @@ export type ValifetchInstance = {
   delete<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
@@ -382,8 +384,8 @@ export type ValifetchInstance = {
    */
   head<
     TPath extends string = string,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: Omit<
@@ -399,9 +401,9 @@ export type ValifetchInstance = {
   options<
     TData = unknown,
     TPath extends string = string,
-    TResponseSchema extends GenericSchema | undefined = undefined,
-    TParamsSchema extends GenericSchema | undefined = undefined,
-    TSearchSchema extends GenericSchema | undefined = undefined,
+    TResponseSchema extends StandardSchemaV1 | undefined = undefined,
+    TParamsSchema extends StandardSchemaV1 | undefined = undefined,
+    TSearchSchema extends StandardSchemaV1 | undefined = undefined,
   >(
     url: TPath,
     options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>

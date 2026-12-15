@@ -8,7 +8,7 @@
 [![codecov](https://codecov.io/gh/haihv/valifetch/graph/badge.svg)](https://codecov.io/gh/haihv/valifetch)
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz_small.svg)](https://stackblitz.com/github/haihv/valifetch/tree/main/examples/demo?file=src%2Fmain.ts)
 
-A type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation. Like [ky](https://github.com/sindresorhus/ky), but with built-in request/response validation.
+A type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation, or any [Standard Schema](https://standardschema.dev) library (Zod, ArkType, ...). Like [ky](https://github.com/sindresorhus/ky), but with built-in request/response validation.
 
 **Documentation: <https://haihv.github.io/valifetch/>**
 
@@ -18,8 +18,8 @@ For AI agents: [`llms.txt`](https://haihv.github.io/valifetch/llms.txt) indexes 
 
 ## Features
 
-- **Schema validation** of responses, JSON bodies, path params and search params with Valibot, with full type inference. [Validation](https://haihv.github.io/valifetch/guide/validation)
-- **Native `fetch`**, no HTTP library dependency, ~17 KB, tree-shakeable, with `valibot` as a peer dependency. [Subpath imports](https://haihv.github.io/valifetch/guide/subpath-imports)
+- **Schema validation** of responses, JSON bodies, path params and search params with Valibot, or Zod, ArkType and any other Standard Schema library, with full type inference. [Validation](https://haihv.github.io/valifetch/guide/validation)
+- **Native `fetch`**, no HTTP library dependency, ~17 KB, tree-shakeable, with `valibot` as an optional peer dependency. [Subpath imports](https://haihv.github.io/valifetch/guide/subpath-imports)
 - **Auto-parsed responses**: JSON, text, blob, Server-Sent Events and more, with download progress. [Responses](https://haihv.github.io/valifetch/guide/responses)
 - **Retries** with exponential backoff, jitter and `Retry-After` support. [Retry](https://haihv.github.io/valifetch/guide/retry)
 - **Timeouts and cancellation**: every call returns a promise with `.cancel()`. [Requests](https://haihv.github.io/valifetch/guide/requests)
@@ -116,7 +116,7 @@ From 1.0.0, valifetch follows [Semantic Versioning](https://semver.org). The [ve
 ## Requirements
 
 - Node.js >= 22, or any runtime with native `fetch` (Deno, Bun, modern browsers)
-- valibot >= 1.0.0
+- valibot >= 1.0.0, or any other [Standard Schema](https://standardschema.dev) library (Zod >= 3.24, ArkType, ...)
 - TypeScript `moduleResolution` of `"node16"`, `"nodenext"` or `"bundler"` to resolve the subpath imports (`valifetch/auth`, `valifetch/mock`, ...)
 
 ## Security

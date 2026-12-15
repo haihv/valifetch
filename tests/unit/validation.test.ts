@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { ValifetchError } from '../../src/errors/ValifetchError';
@@ -6,7 +7,7 @@ import { safeValidate, validate } from '../../src/validation/validate';
 describe('validation/validate', () => {
   describe('validate', () => {
     describe('successful validation', () => {
-      it('should return validated data for valid input', () => {
+      it('should return validated data for valid input', async () => {
         // Arrange
         const schema = v.object({
           id: v.number(),
@@ -15,7 +16,7 @@ describe('validation/validate', () => {
         const data = { id: 1, name: 'John' };
 
         // Act
-        const result = validate({
+        const result = await validate({
           schema,
           data,
           target: 'response',
@@ -25,7 +26,7 @@ describe('validation/validate', () => {
         expect(result).toEqual({ id: 1, name: 'John' });
       });
 
-      it('should transform data according to schema', () => {
+      it('should transform data according to schema', async () => {
         // Arrange
         const schema = v.object({
           id: v.pipe(v.string(), v.transform(Number)),
@@ -33,7 +34,7 @@ describe('validation/validate', () => {
         const data = { id: '123' };
 
         // Act
-        const result = validate({
+        const result = await validate({
           schema,
           data,
           target: 'body',
@@ -43,7 +44,7 @@ describe('validation/validate', () => {
         expect(result).toEqual({ id: 123 });
       });
 
-      it('should handle nested objects', () => {
+      it('should handle nested objects', async () => {
         // Arrange
         const schema = v.object({
           user: v.object({
@@ -55,7 +56,7 @@ describe('validation/validate', () => {
         const data = { user: { profile: { name: 'Jane' } } };
 
         // Act
-        const result = validate({
+        const result = await validate({
           schema,
           data,
           target: 'response',
@@ -65,13 +66,13 @@ describe('validation/validate', () => {
         expect(result).toEqual({ user: { profile: { name: 'Jane' } } });
       });
 
-      it('should handle arrays', () => {
+      it('should handle arrays', async () => {
         // Arrange
         const schema = v.array(v.number());
         const data = [1, 2, 3];
 
         // Act
-        const result = validate({
+        const result = await validate({
           schema,
           data,
           target: 'response',
@@ -81,7 +82,7 @@ describe('validation/validate', () => {
         expect(result).toEqual([1, 2, 3]);
       });
 
-      it('should handle optional fields', () => {
+      it('should handle optional fields', async () => {
         // Arrange
         const schema = v.object({
           id: v.number(),
@@ -90,7 +91,7 @@ describe('validation/validate', () => {
         const data = { id: 1 };
 
         // Act
-        const result = validate({
+        const result = await validate({
           schema,
           data,
           target: 'response',
@@ -102,7 +103,7 @@ describe('validation/validate', () => {
     });
 
     describe('validation failures', () => {
-      it('should throw ValifetchError for invalid data', () => {
+      it('should throw ValifetchError for invalid data', async () => {
         // Arrange
         const schema = v.object({
           id: v.number(),
@@ -110,23 +111,23 @@ describe('validation/validate', () => {
         const data = { id: 'not-a-number' };
 
         // Act & Assert
-        expect(() =>
+        await expect(
           validate({
             schema,
             data,
             target: 'response',
           })
-        ).toThrow(ValifetchError);
+        ).rejects.toThrow(ValifetchError);
       });
 
-      it('should include target in error', () => {
+      it('should include target in error', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'body' });
+          await validate({ schema, data, target: 'body' });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -135,14 +136,14 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should include issues in error', () => {
+      it('should include issues in error', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'params' });
+          await validate({ schema, data, target: 'params' });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -152,14 +153,14 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should include input in error', () => {
+      it('should include input in error', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'search' });
+          await validate({ schema, data, target: 'search' });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -167,7 +168,7 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should include request in error when provided', () => {
+      it('should include request in error when provided', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
@@ -175,7 +176,7 @@ describe('validation/validate', () => {
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'response', request });
+          await validate({ schema, data, target: 'response', request });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -183,7 +184,7 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should include response in error when provided', () => {
+      it('should include response in error when provided', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
@@ -191,7 +192,7 @@ describe('validation/validate', () => {
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'response', response });
+          await validate({ schema, data, target: 'response', response });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -199,14 +200,14 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should have proper error message', () => {
+      it('should have proper error message', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'response' });
+          await validate({ schema, data, target: 'response' });
           expect.fail('Should have thrown');
         } catch (error) {
           expect(error).toBeInstanceOf(ValifetchError);
@@ -218,53 +219,53 @@ describe('validation/validate', () => {
     });
 
     describe('different validation targets', () => {
-      it('should validate response target', () => {
+      it('should validate response target', async () => {
         // Arrange
         const schema = v.object({ data: v.string() });
         const data = { data: 123 };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'response' });
+          await validate({ schema, data, target: 'response' });
         } catch (error) {
           expect((error as ValifetchError).validation?.target).toBe('response');
         }
       });
 
-      it('should validate body target', () => {
+      it('should validate body target', async () => {
         // Arrange
         const schema = v.object({ data: v.string() });
         const data = { data: 123 };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'body' });
+          await validate({ schema, data, target: 'body' });
         } catch (error) {
           expect((error as ValifetchError).validation?.target).toBe('body');
         }
       });
 
-      it('should validate params target', () => {
+      it('should validate params target', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'abc' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'params' });
+          await validate({ schema, data, target: 'params' });
         } catch (error) {
           expect((error as ValifetchError).validation?.target).toBe('params');
         }
       });
 
-      it('should validate search target', () => {
+      it('should validate search target', async () => {
         // Arrange
         const schema = v.object({ page: v.number() });
         const data = { page: 'one' };
 
         // Act & Assert
         try {
-          validate({ schema, data, target: 'search' });
+          await validate({ schema, data, target: 'search' });
         } catch (error) {
           expect((error as ValifetchError).validation?.target).toBe('search');
         }
@@ -272,15 +273,64 @@ describe('validation/validate', () => {
     });
   });
 
+  describe('Standard Schema boundary', () => {
+    it('rejects a value that is not a Standard Schema with a clear TypeError', async () => {
+      const notASchema = {} as never;
+      await expect(
+        validate({ schema: notASchema, data: 1, target: 'response' })
+      ).rejects.toThrow(
+        new TypeError(
+          'responseSchema is not a Standard Schema v1 schema (supported: Valibot >= 1.0, Zod >= 3.24, ArkType, ...)'
+        )
+      );
+      await expect(safeValidate(notASchema, 1)).rejects.toThrow(
+        /^schema is not a Standard Schema v1 schema/
+      );
+      await expect(safeValidate(null as never, 1)).rejects.toBeInstanceOf(
+        TypeError
+      );
+    });
+
+    it('awaits a promise from another realm instead of treating it as a result', async () => {
+      const foreign = runInNewContext(
+        '({ "~standard": { version: 1, vendor: "x", validate: () => Promise.resolve({ issues: [{ message: "bad" }] }) } })'
+      );
+      const result = foreign['~standard'].validate(1);
+      expect(result instanceof Promise).toBe(false);
+
+      await expect(
+        validate({ schema: foreign, data: 1, target: 'body' })
+      ).rejects.toBeInstanceOf(ValifetchError);
+      await expect(safeValidate(foreign, 1)).resolves.toEqual({
+        success: false,
+        issues: [{ message: 'bad' }],
+      });
+    });
+  });
+
   describe('safeValidate', () => {
+    it('awaits an async schema', async () => {
+      const schema = v.pipeAsync(
+        v.string(),
+        v.checkAsync(async (s) => s.length > 2, 'too short')
+      );
+
+      await expect(safeValidate(schema, 'abc')).resolves.toEqual({
+        success: true,
+        data: 'abc',
+      });
+      const failed = await safeValidate(schema, 'a');
+      expect(failed.success).toBe(false);
+    });
+
     describe('successful validation', () => {
-      it('should return success result for valid data', () => {
+      it('should return success result for valid data', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 123 };
 
         // Act
-        const result = safeValidate(schema, data);
+        const result = await safeValidate(schema, data);
 
         // Assert
         expect(result.success).toBe(true);
@@ -289,7 +339,7 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should transform data in success result', () => {
+      it('should transform data in success result', async () => {
         // Arrange
         const schema = v.pipe(
           v.string(),
@@ -298,7 +348,7 @@ describe('validation/validate', () => {
         const data = 'hello';
 
         // Act
-        const result = safeValidate(schema, data);
+        const result = await safeValidate(schema, data);
 
         // Assert
         expect(result.success).toBe(true);
@@ -309,13 +359,13 @@ describe('validation/validate', () => {
     });
 
     describe('validation failures', () => {
-      it('should return failure result for invalid data', () => {
+      it('should return failure result for invalid data', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'not-a-number' };
 
         // Act
-        const result = safeValidate(schema, data);
+        const result = await safeValidate(schema, data);
 
         // Assert
         expect(result.success).toBe(false);
@@ -324,16 +374,16 @@ describe('validation/validate', () => {
         }
       });
 
-      it('should not throw error', () => {
+      it('should not throw error', async () => {
         // Arrange
         const schema = v.object({ id: v.number() });
         const data = { id: 'invalid' };
 
         // Act & Assert
-        expect(() => safeValidate(schema, data)).not.toThrow();
+        await expect(safeValidate(schema, data)).resolves.toBeDefined();
       });
 
-      it('should include issues in failure result', () => {
+      it('should include issues in failure result', async () => {
         // Arrange
         const schema = v.object({
           id: v.number(),
@@ -342,7 +392,7 @@ describe('validation/validate', () => {
         const data = { id: 'bad', name: 123 };
 
         // Act
-        const result = safeValidate(schema, data);
+        const result = await safeValidate(schema, data);
 
         // Assert
         expect(result.success).toBe(false);

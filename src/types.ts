@@ -56,3 +56,5 @@ export type {
   ValifetchInstanceOptions,
   ValifetchOptions,
 } from './types/index';
+// Standard Schema interface (also available from the root entry)
+export type { StandardSchemaV1 } from './validation/standard-schema';
