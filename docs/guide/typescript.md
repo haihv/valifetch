@@ -35,7 +35,7 @@ await valifetch.get('/users/:id/posts/:postId', {
 - **Response:** with `responseSchema`, the result is `InferOutput` of the schema; otherwise the generic `TData` (default `unknown`).
 - **Request body:** with `bodySchema`, `json` is typed as the schema's `InferInput`.
 - **Path params:** extracted from the URL string literal. With `paramsSchema`, typed from the schema's input.
-- **Return type by `responseType`:** `'blob'` gives `Blob`, `'text'` gives `string`, `'sse'` gives `AsyncIterable<MessageEvent>`, and so on. This also holds for callable calls like `api(url, { method: 'GET', responseType: 'blob' })`.
+- **Return type by `responseType`:** `'blob'` gives `Blob`, `'text'` gives `string`, `'sse'` gives `AsyncIterable<MessageEvent>`, and so on. This also holds for callable calls like `api(url, { method: 'GET', responseType: 'blob' })`. The mapping needs a literal value; a `responseType` held in a variable typed `ResponseType` falls back to the JSON typing, so pass a generic such as `get<Blob>(...)` there.
 
 ## Importing types
 

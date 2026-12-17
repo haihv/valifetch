@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Valibot is an optional peer dependency.** valifetch no longer imports Valibot at all, at runtime or in its types; install it only if you use it.
 - **Breaking (types only): `ValifetchError.issues` and `validation.issues` are typed as `StandardSchemaV1.Issue[]`** (`message` and `path`) instead of Valibot's `BaseIssue<unknown>[]`. At runtime nothing changes: with Valibot the array still holds Valibot's full issue objects. Code that reads Valibot-only fields (`kind`, `type`, `expected`, ...) or passes the array to `v.flatten` needs a cast: `v.flatten(error.issues as [v.BaseIssue<unknown>])`.
 
+### Fixed
+
+- `responseType` now sets the return type, as the docs always said: `'text'` resolves to `string`, `'blob'` to `Blob`, `'arrayBuffer'` to `ArrayBuffer`, `'formData'` to `FormData`, `'stream'` to `ReadableStream<Uint8Array> | null`, `'raw'` to `Response` and `'sse'` to `AsyncIterable<MessageEvent>`. These calls used to resolve to `unknown`. Explicit generics such as `get<Response>(url, { responseType: 'raw' })` still compile.
+
 ## [1.0.1] - 2026-11-08
 
 ### Fixed
