@@ -135,6 +135,10 @@ jobs:
         if: matrix.node-version != 24
         run: npm run build
 
+      - name: Check bundle size budget
+        if: matrix.node-version == 24
+        run: npm run size
+
       - name: Upload coverage to Codecov
         if: matrix.node-version == 24
         uses: codecov/codecov-action@v7
