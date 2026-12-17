@@ -202,6 +202,7 @@ export default defineConfig({
               link: '/guide/api-design-decisions',
             },
             { text: 'Performance', link: '/guide/performance' },
+            { text: 'valifetch vs up-fetch', link: '/guide/vs-up-fetch' },
           ],
         },
         {
@@ -231,6 +232,7 @@ export default defineConfig({
           items: [
             { text: 'From ky', link: '/migration/from-ky' },
             { text: 'From axios', link: '/migration/from-axios' },
+            { text: 'From up-fetch', link: '/migration/from-up-fetch' },
             { text: 'Upgrading to v2', link: '/migration/v1-to-v2' },
           ],
         },

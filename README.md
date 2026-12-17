@@ -100,9 +100,9 @@ try {
 
 The full documentation is at **<https://haihv.github.io/valifetch/>**:
 
-- **Guide**: [getting started](https://haihv.github.io/valifetch/guide/getting-started), [requests](https://haihv.github.io/valifetch/guide/requests), [responses](https://haihv.github.io/valifetch/guide/responses), [validation](https://haihv.github.io/valifetch/guide/validation), [errors](https://haihv.github.io/valifetch/guide/errors), [instances](https://haihv.github.io/valifetch/guide/instances), [hooks](https://haihv.github.io/valifetch/guide/hooks), [retry](https://haihv.github.io/valifetch/guide/retry), [TypeScript](https://haihv.github.io/valifetch/guide/typescript)
+- **Guide**: [getting started](https://haihv.github.io/valifetch/guide/getting-started), [requests](https://haihv.github.io/valifetch/guide/requests), [responses](https://haihv.github.io/valifetch/guide/responses), [validation](https://haihv.github.io/valifetch/guide/validation), [errors](https://haihv.github.io/valifetch/guide/errors), [instances](https://haihv.github.io/valifetch/guide/instances), [hooks](https://haihv.github.io/valifetch/guide/hooks), [retry](https://haihv.github.io/valifetch/guide/retry), [TypeScript](https://haihv.github.io/valifetch/guide/typescript), [valifetch vs up-fetch](https://haihv.github.io/valifetch/guide/vs-up-fetch)
 - **Recipes**: [auth](https://haihv.github.io/valifetch/recipes/auth), [SSE streaming](https://haihv.github.io/valifetch/recipes/sse-streaming), [testing](https://haihv.github.io/valifetch/recipes/testing), [pagination](https://haihv.github.io/valifetch/recipes/pagination), [parallel requests](https://haihv.github.io/valifetch/recipes/parallel-requests), [file upload](https://haihv.github.io/valifetch/recipes/file-upload)
-- **Migrating**: [from ky](https://haihv.github.io/valifetch/migration/from-ky), [from axios](https://haihv.github.io/valifetch/migration/from-axios)
+- **Migrating**: [from ky](https://haihv.github.io/valifetch/migration/from-ky), [from axios](https://haihv.github.io/valifetch/migration/from-axios), [from up-fetch](https://haihv.github.io/valifetch/migration/from-up-fetch)
 - **API reference**: [every export, generated from the JSDoc](https://haihv.github.io/valifetch/api/)
 
 ## Performance
