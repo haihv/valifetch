@@ -50,6 +50,7 @@ export type GetOptions<
   TResponseSchema extends StandardSchemaV1 | undefined = undefined,
   TParamsSchema extends StandardSchemaV1 | undefined = undefined,
   TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+  TResponseType extends ResponseType | undefined = undefined,
 > = Omit<
   ValifetchOptions<
     TPath,
@@ -60,8 +61,12 @@ export type GetOptions<
   >,
   'json' | 'bodySchema' | 'form' | 'body'
 > & {
-  /** Response format - defaults to 'json' */
-  responseType?: ResponseType;
+  /**
+   * Response format - defaults to 'json'. A literal value also sets the call's
+   * return type (e.g. `'raw'` resolves to `Response`); the `ResponseType` member
+   * keeps explicit `get<T>(url, { responseType })` calls compiling.
+   */
+  responseType?: TResponseType | ResponseType;
 };
 
 /**
@@ -73,6 +78,7 @@ export type PostOptions<
   TBodySchema extends StandardSchemaV1 | undefined = undefined,
   TParamsSchema extends StandardSchemaV1 | undefined = undefined,
   TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+  TResponseType extends ResponseType | undefined = undefined,
 > = ValifetchOptions<
   TPath,
   TResponseSchema,
@@ -80,8 +86,25 @@ export type PostOptions<
   TParamsSchema,
   TSearchSchema
 > & {
-  /** Response format - defaults to 'json' */
-  responseType?: ResponseType;
+  /**
+   * Response format - defaults to 'json'. A literal value also sets the call's
+   * return type (e.g. `'raw'` resolves to `Response`); the `ResponseType` member
+   * keeps explicit `get<T>(url, { responseType })` calls compiling.
+   */
+  responseType?: TResponseType | ResponseType;
+};
+
+/**
+ * What each non-JSON `responseType` resolves to.
+ */
+type ResponseTypeMap = {
+  text: string;
+  blob: Blob;
+  arrayBuffer: ArrayBuffer;
+  formData: FormData;
+  stream: ReadableStream<Uint8Array> | null;
+  raw: Response;
+  sse: AsyncIterable<MessageEvent>;
 };
 
 /**
@@ -91,6 +114,14 @@ type ResolveResponseType<TData, TResponseSchema> =
   TResponseSchema extends StandardSchemaV1
     ? StandardSchemaV1.InferOutput<TResponseSchema>
     : TData;
+
+/**
+ * Call result: the `responseType` mapping, else the JSON type (schema > generic > unknown)
+ */
+type ResolveResult<TData, TResponseSchema, TResponseType> =
+  TResponseType extends keyof ResponseTypeMap
+    ? ResponseTypeMap[TResponseType]
+    : ResolveResponseType<TData, TResponseSchema>;
 
 /**
  * Callable instance type for ky-style syntax
@@ -107,6 +138,7 @@ export type CallableInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -114,12 +146,13 @@ export type CallableInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     > & {
       /** HTTP method for the request (default: `'GET'`) */
       method?: HttpMethod;
     }
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /** GET request */
   get<
     TData = unknown,
@@ -127,10 +160,17 @@ export type CallableInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /** POST request */
   post<
     TData = unknown,
@@ -139,6 +179,7 @@ export type CallableInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -146,9 +187,10 @@ export type CallableInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /** PUT request */
   put<
     TData = unknown,
@@ -157,6 +199,7 @@ export type CallableInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -164,9 +207,10 @@ export type CallableInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /** PATCH request */
   patch<
     TData = unknown,
@@ -175,6 +219,7 @@ export type CallableInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -182,9 +227,10 @@ export type CallableInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /** DELETE request */
   delete<
     TData = unknown,
@@ -192,10 +238,17 @@ export type CallableInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /**
    * HEAD request — always resolves to `void`; the response body is never read,
    * so `responseType` and `responseSchema` are not accepted.
@@ -218,10 +271,17 @@ export type CallableInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
   /**
    * Run multiple requests in parallel and resolve to a tuple of their results,
    * preserving each element's type (sugar over `Promise.all`). Rejects as soon
@@ -292,10 +352,17 @@ export type ValifetchInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * POST request - returns parsed JSON by default
@@ -308,6 +375,7 @@ export type ValifetchInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -315,9 +383,10 @@ export type ValifetchInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * PUT request - returns parsed JSON by default
@@ -330,6 +399,7 @@ export type ValifetchInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -337,9 +407,10 @@ export type ValifetchInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * PATCH request - returns parsed JSON by default
@@ -352,6 +423,7 @@ export type ValifetchInstance = {
     TBodySchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
     options?: PostOptions<
@@ -359,9 +431,10 @@ export type ValifetchInstance = {
       TResponseSchema,
       TBodySchema,
       TParamsSchema,
-      TSearchSchema
+      TSearchSchema,
+      TResponseType
     >
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * DELETE request - returns parsed JSON by default
@@ -373,10 +446,17 @@ export type ValifetchInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * HEAD request — always resolves to `void`; the response body is never read,
@@ -404,10 +484,17 @@ export type ValifetchInstance = {
     TResponseSchema extends StandardSchemaV1 | undefined = undefined,
     TParamsSchema extends StandardSchemaV1 | undefined = undefined,
     TSearchSchema extends StandardSchemaV1 | undefined = undefined,
+    TResponseType extends ResponseType | undefined = undefined,
   >(
     url: TPath,
-    options?: GetOptions<TPath, TResponseSchema, TParamsSchema, TSearchSchema>
-  ): CancellablePromise<ResolveResponseType<TData, TResponseSchema>>;
+    options?: GetOptions<
+      TPath,
+      TResponseSchema,
+      TParamsSchema,
+      TSearchSchema,
+      TResponseType
+    >
+  ): CancellablePromise<ResolveResult<TData, TResponseSchema, TResponseType>>;
 
   /**
    * Run multiple requests in parallel and resolve to a tuple of their results,
