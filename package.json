@@ -154,7 +154,7 @@
     "husky": "^9.1.7",
     "ky": "^2.3.0",
     "lint-staged": "^17.7.0",
-    "minimatch": "^11.0.13",
+    "minimatch": "^11.0.31",
     "ofetch": "^1.5.1",
     "playwright": "^1.66.0",
     "tsup": "^9.0.0",
