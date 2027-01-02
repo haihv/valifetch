@@ -87,6 +87,51 @@ jobs:
       - name: JSR publish dry run
         run: npx jsr publish --dry-run --allow-dirty
 
+  # The demo installs the published package, so without this job a change that
+  # breaks it (and likely users' code) only shows up after a release.
+  demo:
+    name: demo (against the packed package)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/demo/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `npm pack` does not run prepublishOnly, so build explicitly.
+      - name: Build and pack valifetch
+        run: |
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Install the demo with the packed package
+        working-directory: examples/demo
+        run: |
+          npm ci
+          npm install --no-save "$RUNNER_TEMP"/valifetch-*.tgz
+
+      - name: Typecheck the demo
+        working-directory: examples/demo
+        run: npm run typecheck
+
+      - name: Build the demo
+        working-directory: examples/demo
+        run: npm run build
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -71,7 +71,7 @@ valifetch.get(url, opts)
 
 ### Live demo
 
-`examples/demo/` is a standalone Vite app (its own `package.json` and lockfile, not part of the root build, tests or typecheck) linked from the README badge and opened by StackBlitz straight from GitHub (`stackblitz.com/github/haihv/valifetch/tree/main/examples/demo`). It installs the **published** `valifetch` from npm, so it shows what users get; after a release with a breaking change, update `src/main.ts` and bump its `valifetch` range. `src/main.ts` holds the examples and is the file StackBlitz opens; `src/ui.ts` only wires them to buttons. Verify with `npm install && npm run typecheck && npm run build` inside the folder.
+`examples/demo/` is a standalone Vite app (its own `package.json` and lockfile, not part of the root build, tests or typecheck) linked from the README badge and opened by StackBlitz straight from GitHub (`stackblitz.com/github/haihv/valifetch/tree/main/examples/demo`). It installs the **published** `valifetch` from npm, so it shows what users get; after a release with a breaking change, update `src/main.ts` and bump its `valifetch` range. `src/main.ts` holds the examples and is the file StackBlitz opens; `src/ui.ts` only wires them to buttons. Verify with `npm install && npm run typecheck && npm run build` inside the folder. The `demo` CI job typechecks and builds it against the package packed from the current checkout (not the published one), and `publish.yml` runs the same job before publishing. If it fails on a deliberate breaking change, update `src/main.ts` and the migration guide in the same PR.
 
 ### Package exports
 
