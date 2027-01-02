@@ -75,7 +75,9 @@ export function describeError(error: unknown) {
     responseBody: error.responseBody,
     target: error.validation?.target,
     issues: error.issues.map((issue) => ({
-      path: issue.path?.map((item) => item.key).join('.'),
+      path: issue.path
+        ?.map((item) => String(typeof item === 'object' ? item.key : item))
+        .join('.'),
       message: issue.message,
     })),
   };

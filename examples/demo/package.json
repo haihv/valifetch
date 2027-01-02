@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "valibot": "^1.5.0",
-    "valifetch": "^1.0.0"
+    "valifetch": "^2.0.0"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
