@@ -4,11 +4,12 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 1.x     | Yes |
-| 0.x     | No. Upgrade to the latest 1.x |
+| 2.x     | Yes |
+| 1.x     | Yes, from the `v1.x` branch (`npm install valifetch@1`) |
+| 0.x     | No. Upgrade to the latest 2.x |
 
 As of the 1.0.0 release, 0.x (including 0.8.x) no longer receives fixes. Security fixes ship in a
-new 1.x release.
+new release of each supported major.
 
 ## Reporting a vulnerability
 
