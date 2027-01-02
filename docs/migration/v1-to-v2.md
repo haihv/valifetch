@@ -20,7 +20,7 @@ npm install valifetch@2
 
 `ValifetchError.issues` and `error.validation.issues` were typed as Valibot's `BaseIssue<unknown>[]`. In v2 they are typed `StandardSchemaV1.Issue[]`, which only guarantees `message` and `path`.
 
-At runtime nothing changes: with a Valibot schema the array still holds Valibot's full issue objects. Code that only reads `message` and `path` compiles unchanged. Code that reads Valibot-only fields (`kind`, `type`, `expected`, `received`, ...) or passes the array to a Valibot helper needs a cast:
+At runtime nothing changes: with a Valibot schema the array still holds Valibot's full issue objects. Code that only reads `message`, or passes `path` along without looking inside its items, compiles unchanged. Code that reads Valibot-only fields (`kind`, `type`, `expected`, `received`, ...) or passes the array to a Valibot helper needs a cast:
 
 ```ts
 import * as v from 'valibot';
@@ -35,6 +35,15 @@ try {
     console.log(flat.nested);
   }
 }
+```
+
+Code that reads the items of `path` needs a small change too. A Standard Schema path item is either a plain key or an object with a `key`, so `item.key` alone no longer compiles:
+
+```ts
+// v1: issue.path?.map((item) => item.key).join('.')
+const path = issue.path
+  ?.map((item) => String(typeof item === 'object' ? item.key : item))
+  .join('.');
 ```
 
 ## 3. Optional: use another schema library
