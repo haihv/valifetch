@@ -1,6 +1,6 @@
 {
   "name": "valifetch",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Type-safe HTTP client built on native fetch with Valibot (or any Standard Schema) validation",
   "type": "module",
   "main": "./dist/index.cjs",
