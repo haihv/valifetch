@@ -10,24 +10,24 @@
 
 A type-safe HTTP client built on native `fetch` with [Valibot](https://valibot.dev) schema validation, or any [Standard Schema](https://standardschema.dev) library (Zod, ArkType, ...). Like [ky](https://github.com/sindresorhus/ky), but with built-in request/response validation.
 
-**Documentation: <https://haihv.github.io/valifetch/>**
+**Documentation: <https://valifetch.haihv.dev/>**
 
 **Try it live:** [open the demo in StackBlitz](https://stackblitz.com/github/haihv/valifetch/tree/main/examples/demo?file=src%2Fmain.ts). It runs in your browser and shows response validation, request-body validation and typed errors against a real API. The source is in [`examples/demo`](examples/demo).
 
-For AI agents: [`llms.txt`](https://haihv.github.io/valifetch/llms.txt) indexes the docs, [`llms-full.txt`](https://haihv.github.io/valifetch/llms-full.txt) bundles them in one file, and every page is available as Markdown by appending `.md` to its URL. The npm package also ships `llms.txt` and `AGENTS.md`.
+For AI agents: [`llms.txt`](https://valifetch.haihv.dev/llms.txt) indexes the docs, [`llms-full.txt`](https://valifetch.haihv.dev/llms-full.txt) bundles them in one file, and every page is available as Markdown by appending `.md` to its URL. The npm package also ships `llms.txt` and `AGENTS.md`.
 
 ## Features
 
-- **Schema validation** of responses, JSON bodies, path params and search params with Valibot, or Zod, ArkType and any other Standard Schema library, with full type inference. [Validation](https://haihv.github.io/valifetch/guide/validation)
-- **Native `fetch`**, no HTTP library dependency, ~17 KB, tree-shakeable, with `valibot` as an optional peer dependency. [Subpath imports](https://haihv.github.io/valifetch/guide/subpath-imports)
-- **Auto-parsed responses**: JSON, text, blob, Server-Sent Events and more, with download progress. [Responses](https://haihv.github.io/valifetch/guide/responses)
-- **Retries** with exponential backoff, jitter and `Retry-After` support. [Retry](https://haihv.github.io/valifetch/guide/retry)
-- **Timeouts and cancellation**: every call returns a promise with `.cancel()`. [Requests](https://haihv.github.io/valifetch/guide/requests)
-- **Hooks**: `beforeRequest`, `afterResponse`, `afterParseResponse`, `beforeRetry` and `beforeError`. [Hooks](https://haihv.github.io/valifetch/guide/hooks)
-- **Typed errors**: one `ValifetchError` with a `code` to switch on, and the server's error body attached. [Errors](https://haihv.github.io/valifetch/guide/errors)
-- **Instances** with `create()` and `extend()`, plus an optional ky-style callable syntax. [Instances](https://haihv.github.io/valifetch/guide/instances)
-- **Auth helpers** (`bearerAuth`, `basicAuth`, `jwtRefresh`) and a **test mock** that needs no `fetch` patching. [Auth](https://haihv.github.io/valifetch/recipes/auth) · [Testing](https://haihv.github.io/valifetch/recipes/testing)
-- **Hardened by default**: prefix containment, path-param encoding, redacted debug logs and bounded SSE buffering. [Security](https://haihv.github.io/valifetch/guide/security)
+- **Schema validation** of responses, JSON bodies, path params and search params with Valibot, or Zod, ArkType and any other Standard Schema library, with full type inference. [Validation](https://valifetch.haihv.dev/guide/validation)
+- **Native `fetch`**, no HTTP library dependency, ~17 KB, tree-shakeable, with `valibot` as an optional peer dependency. [Subpath imports](https://valifetch.haihv.dev/guide/subpath-imports)
+- **Auto-parsed responses**: JSON, text, blob, Server-Sent Events and more, with download progress. [Responses](https://valifetch.haihv.dev/guide/responses)
+- **Retries** with exponential backoff, jitter and `Retry-After` support. [Retry](https://valifetch.haihv.dev/guide/retry)
+- **Timeouts and cancellation**: every call returns a promise with `.cancel()`. [Requests](https://valifetch.haihv.dev/guide/requests)
+- **Hooks**: `beforeRequest`, `afterResponse`, `afterParseResponse`, `beforeRetry` and `beforeError`. [Hooks](https://valifetch.haihv.dev/guide/hooks)
+- **Typed errors**: one `ValifetchError` with a `code` to switch on, and the server's error body attached. [Errors](https://valifetch.haihv.dev/guide/errors)
+- **Instances** with `create()` and `extend()`, plus an optional ky-style callable syntax. [Instances](https://valifetch.haihv.dev/guide/instances)
+- **Auth helpers** (`bearerAuth`, `basicAuth`, `jwtRefresh`) and a **test mock** that needs no `fetch` patching. [Auth](https://valifetch.haihv.dev/recipes/auth) · [Testing](https://valifetch.haihv.dev/recipes/testing)
+- **Hardened by default**: prefix containment, path-param encoding, redacted debug logs and bounded SSE buffering. [Security](https://valifetch.haihv.dev/guide/security)
 
 ## Installation
 
@@ -98,20 +98,20 @@ try {
 
 ## Documentation
 
-The full documentation is at **<https://haihv.github.io/valifetch/>**:
+The full documentation is at **<https://valifetch.haihv.dev/>**:
 
-- **Guide**: [getting started](https://haihv.github.io/valifetch/guide/getting-started), [requests](https://haihv.github.io/valifetch/guide/requests), [responses](https://haihv.github.io/valifetch/guide/responses), [validation](https://haihv.github.io/valifetch/guide/validation), [errors](https://haihv.github.io/valifetch/guide/errors), [instances](https://haihv.github.io/valifetch/guide/instances), [hooks](https://haihv.github.io/valifetch/guide/hooks), [retry](https://haihv.github.io/valifetch/guide/retry), [TypeScript](https://haihv.github.io/valifetch/guide/typescript), [valifetch vs up-fetch](https://haihv.github.io/valifetch/guide/vs-up-fetch)
-- **Recipes**: [auth](https://haihv.github.io/valifetch/recipes/auth), [SSE streaming](https://haihv.github.io/valifetch/recipes/sse-streaming), [testing](https://haihv.github.io/valifetch/recipes/testing), [pagination](https://haihv.github.io/valifetch/recipes/pagination), [parallel requests](https://haihv.github.io/valifetch/recipes/parallel-requests), [file upload](https://haihv.github.io/valifetch/recipes/file-upload)
-- **Migrating**: [from ky](https://haihv.github.io/valifetch/migration/from-ky), [from axios](https://haihv.github.io/valifetch/migration/from-axios), [from up-fetch](https://haihv.github.io/valifetch/migration/from-up-fetch)
-- **API reference**: [every export, generated from the JSDoc](https://haihv.github.io/valifetch/api/)
+- **Guide**: [getting started](https://valifetch.haihv.dev/guide/getting-started), [requests](https://valifetch.haihv.dev/guide/requests), [responses](https://valifetch.haihv.dev/guide/responses), [validation](https://valifetch.haihv.dev/guide/validation), [errors](https://valifetch.haihv.dev/guide/errors), [instances](https://valifetch.haihv.dev/guide/instances), [hooks](https://valifetch.haihv.dev/guide/hooks), [retry](https://valifetch.haihv.dev/guide/retry), [TypeScript](https://valifetch.haihv.dev/guide/typescript), [valifetch vs up-fetch](https://valifetch.haihv.dev/guide/vs-up-fetch)
+- **Recipes**: [auth](https://valifetch.haihv.dev/recipes/auth), [SSE streaming](https://valifetch.haihv.dev/recipes/sse-streaming), [testing](https://valifetch.haihv.dev/recipes/testing), [pagination](https://valifetch.haihv.dev/recipes/pagination), [parallel requests](https://valifetch.haihv.dev/recipes/parallel-requests), [file upload](https://valifetch.haihv.dev/recipes/file-upload)
+- **Migrating**: [from ky](https://valifetch.haihv.dev/migration/from-ky), [from axios](https://valifetch.haihv.dev/migration/from-axios), [from up-fetch](https://valifetch.haihv.dev/migration/from-up-fetch)
+- **API reference**: [every export, generated from the JSDoc](https://valifetch.haihv.dev/api/)
 
 ## Performance
 
-On Node.js 24 with `fetch` mocked, valifetch does a GET plus JSON parse about 2.3× faster than ky and 3.8× faster than axios, and adds schema validation for roughly 5–15% overhead. ofetch is faster because it has no retry, hooks or validation. See the [benchmarks](https://haihv.github.io/valifetch/guide/performance), or run `npm run bench`.
+On Node.js 24 with `fetch` mocked, valifetch does a GET plus JSON parse about 2.3× faster than ky and 3.8× faster than axios, and adds schema validation for roughly 5–15% overhead. ofetch is faster because it has no retry, hooks or validation. See the [benchmarks](https://valifetch.haihv.dev/guide/performance), or run `npm run bench`.
 
 ## Versioning & Stability
 
-From 1.0.0, valifetch follows [Semantic Versioning](https://semver.org). The [versioning policy](https://haihv.github.io/valifetch/guide/versioning) lists what counts as a breaking change, which documented defaults are covered, and how deprecations work. Match errors on `error.code`, not `error.message`: message wording is not covered.
+From 1.0.0, valifetch follows [Semantic Versioning](https://semver.org). The [versioning policy](https://valifetch.haihv.dev/guide/versioning) lists what counts as a breaking change, which documented defaults are covered, and how deprecations work. Match errors on `error.code`, not `error.message`: message wording is not covered.
 
 ## Requirements
 

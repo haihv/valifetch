@@ -7,8 +7,8 @@ import llmstxt, {
 import apiSidebar from '../api/typedoc-sidebar.json';
 
 const repo = 'https://github.com/haihv/valifetch';
-const origin = 'https://haihv.github.io';
-const base = '/valifetch/';
+const origin = 'https://valifetch.haihv.dev';
+const base = '/';
 const siteUrl = `${origin}${base}`;
 const description =
   'Type-safe HTTP client built on native fetch with Valibot schema validation.';
@@ -37,8 +37,8 @@ const jsonLd = {
 
 /**
  * Rewrites site-relative Markdown links (`](/guide/hooks#x)`) in the generated
- * agent files to absolute links to the page's Markdown twin. Without this an
- * agent resolves them against the origin and drops the `/valifetch/` base.
+ * agent files to absolute links to the page's Markdown twin, so they still work
+ * when an agent reads the file outside the site.
  */
 function absolutizeAgentLinks(outDir: string): void {
   const files = readdirSync(outDir, { recursive: true, encoding: 'utf8' })
